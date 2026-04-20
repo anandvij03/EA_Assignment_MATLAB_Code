@@ -1,112 +1,192 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MATLAB Code Repository</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MATLAB Code Repository</title>
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #0d1117;
-            color: #e6edf3;
-            margin: 0;
-            padding: 20px;
-        }
+<style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background: #0d1117;
+        color: #e6edf3;
+        margin: 0;
+        padding: 20px;
+    }
 
-        h1 {
-            text-align: center;
-        }
+    .container {
+        max-width: 1000px;
+        margin: auto;
+    }
 
-        .container {
-            max-width: 900px;
-            margin: auto;
-        }
+    h1 {
+        text-align: center;
+        margin-bottom: 5px;
+    }
 
-        .file {
-            background: #161b22;
-            padding: 12px;
-            margin-top: 10px;
-            border-radius: 6px;
-        }
+    .subtitle {
+        text-align: center;
+        color: #8b949e;
+        margin-bottom: 30px;
+    }
 
-        .file a {
-            color: #58a6ff;
-            text-decoration: none;
-        }
+    .card {
+        background: #161b22;
+        border: 1px solid #30363d;
+        border-radius: 10px;
+        padding: 15px;
+        margin-bottom: 15px;
+        transition: 0.2s;
+    }
 
-        .file a:hover {
-            text-decoration: underline;
-        }
+    .card:hover {
+        border-color: #58a6ff;
+        transform: translateY(-2px);
+    }
 
-        .desc {
-            font-size: 13px;
-            color: #8b949e;
-        }
+    .title {
+        font-size: 18px;
+        font-weight: bold;
+    }
 
-        .loading {
-            text-align: center;
-            margin-top: 40px;
-            color: #8b949e;
-        }
-    </style>
+    .links {
+        margin-top: 8px;
+    }
+
+    .links a {
+        color: #58a6ff;
+        text-decoration: none;
+        margin-right: 15px;
+        font-size: 14px;
+    }
+
+    .links a:hover {
+        text-decoration: underline;
+    }
+
+    .doc {
+        margin-top: 10px;
+        font-size: 14px;
+        color: #c9d1d9;
+        background: #0d1117;
+        padding: 10px;
+        border-radius: 6px;
+        display: none;
+    }
+
+    .toggle {
+        cursor: pointer;
+        font-size: 13px;
+        color: #8b949e;
+        margin-top: 5px;
+    }
+
+    .toggle:hover {
+        color: #58a6ff;
+    }
+
+    .loading {
+        text-align: center;
+        margin-top: 40px;
+        color: #8b949e;
+    }
+</style>
 </head>
 
 <body>
 
 <div class="container">
     <h1>MATLAB Code Repository</h1>
+    <div class="subtitle">
+        Aerospace • Shock Tube • CFD • Numerical Methods
+    </div>
+
     <div id="file-list"></div>
-    <div class="loading" id="loading">Loading files...</div>
+    <div id="loading" class="loading">Loading files...</div>
 </div>
 
 <script>
-    const username = "anandvij03";
-    const repo = "EA_Assignment_MATLAB_Code";
-    const path = ""; // optional: folder path inside repo
+const username = "anandvij03";
+const repo = "EA_Assignment_MATLAB_Code";
+const path = "";
 
-    const apiUrl = `https://api.github.com/repos/${username}/${repo}/contents/${path}`;
+const apiUrl = `https://api.github.com/repos/${username}/${repo}/contents/${path}`;
 
-    async function fetchFiles() {
-        try {
-            const response = await fetch(apiUrl);
-            const data = await response.json();
+// OPTIONAL: Manual descriptions (recommended for quality)
+const descriptions = {
+    "shock_mach_solver.m": "Computes post-shock properties using normal shock relations.",
+    "p4p1_calc.m": "Calculates required driver-to-driven pressure ratio for given Mach number.",
+    "riemann_solver.m": "1D shock tube solver using finite-volume methods.",
+};
 
-            const container = document.getElementById("file-list");
-            const loading = document.getElementById("loading");
+function createCard(file, docText) {
+    const div = document.createElement("div");
+    div.className = "card";
 
-            container.innerHTML = "";
+    const docId = "doc-" + Math.random().toString(36).substr(2, 9);
 
-            const matlabFiles = data.filter(file => file.name.endsWith(".m"));
+    div.innerHTML = `
+        <div class="title">${file.name}</div>
 
-            if (matlabFiles.length === 0) {
-                container.innerHTML = "<p>No MATLAB files found.</p>";
-            }
+        <div class="links">
+            <a href="${file.html_url}" target="_blank">View</a>
+            <a href="${file.download_url}" target="_blank">Download</a>
+        </div>
 
-            matlabFiles.forEach(file => {
-                const div = document.createElement("div");
-                div.className = "file";
+        <div class="toggle" onclick="toggleDoc('${docId}')">
+            ▶ Quick Documentation
+        </div>
 
-                div.innerHTML = `
-                    <a href="${file.html_url}" target="_blank"><strong>${file.name}</strong></a>
-                    <div class="desc">Click to view on GitHub or download raw file.</div>
-                    <div>
-                        <a href="${file.download_url}" target="_blank">Download</a>
-                    </div>
-                `;
+        <div id="${docId}" class="doc">
+            ${docText}
+        </div>
+    `;
 
-                container.appendChild(div);
-            });
+    return div;
+}
 
-            loading.style.display = "none";
+function toggleDoc(id) {
+    const el = document.getElementById(id);
+    el.style.display = (el.style.display === "block") ? "none" : "block";
+}
 
-        } catch (error) {
-            document.getElementById("loading").innerText = "Error loading files.";
-            console.error(error);
+async function fetchFiles() {
+    try {
+        const res = await fetch(apiUrl);
+        const data = await res.json();
+
+        const container = document.getElementById("file-list");
+        const loading = document.getElementById("loading");
+
+        container.innerHTML = "";
+
+        const matlabFiles = data.filter(f => f.name.endsWith(".m"));
+
+        for (const file of matlabFiles) {
+            let docText = descriptions[file.name] || "No documentation available.";
+
+            // OPTIONAL: auto-fetch first few lines of file as doc
+            try {
+                const raw = await fetch(file.download_url);
+                const text = await raw.text();
+
+                const firstLines = text.split("\n").slice(0, 8).join("<br>");
+                docText = descriptions[file.name] || firstLines;
+            } catch {}
+
+            const card = createCard(file, docText);
+            container.appendChild(card);
         }
-    }
 
-    fetchFiles();
+        loading.style.display = "none";
+
+    } catch (err) {
+        document.getElementById("loading").innerText = "Error loading files.";
+        console.error(err);
+    }
+}
+
+fetchFiles();
 </script>
 
 </body>
