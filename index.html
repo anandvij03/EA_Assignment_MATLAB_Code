@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MATLAB Code Repository</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0d1117;
+            color: #e6edf3;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .file {
+            background: #161b22;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 6px;
+        }
+
+        .file a {
+            color: #58a6ff;
+            text-decoration: none;
+        }
+
+        .file a:hover {
+            text-decoration: underline;
+        }
+
+        .desc {
+            font-size: 13px;
+            color: #8b949e;
+        }
+
+        .loading {
+            text-align: center;
+            margin-top: 40px;
+            color: #8b949e;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>MATLAB Code Repository</h1>
+    <div id="file-list"></div>
+    <div class="loading" id="loading">Loading files...</div>
+</div>
+
+<script>
+    const username = "anandvij03";
+    const repo = "EA_Assignment_MATLAB_Code";
+    const path = ""; // optional: folder path inside repo
+
+    const apiUrl = `https://api.github.com/repos/${username}/${repo}/contents/${path}`;
+
+    async function fetchFiles() {
+        try {
+            const response = await fetch(apiUrl);
+            const data = await response.json();
+
+            const container = document.getElementById("file-list");
+            const loading = document.getElementById("loading");
+
+            container.innerHTML = "";
+
+            const matlabFiles = data.filter(file => file.name.endsWith(".m"));
+
+            if (matlabFiles.length === 0) {
+                container.innerHTML = "<p>No MATLAB files found.</p>";
+            }
+
+            matlabFiles.forEach(file => {
+                const div = document.createElement("div");
+                div.className = "file";
+
+                div.innerHTML = `
+                    <a href="${file.html_url}" target="_blank"><strong>${file.name}</strong></a>
+                    <div class="desc">Click to view on GitHub or download raw file.</div>
+                    <div>
+                        <a href="${file.download_url}" target="_blank">Download</a>
+                    </div>
+                `;
+
+                container.appendChild(div);
+            });
+
+            loading.style.display = "none";
+
+        } catch (error) {
+            document.getElementById("loading").innerText = "Error loading files.";
+            console.error(error);
+        }
+    }
+
+    fetchFiles();
+</script>
+
+</body>
+</html>
