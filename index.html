@@ -3,186 +3,252 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MATLAB Code Repository</title>
+<title>MATLAB Code Hub</title>
 
 <style>
     body {
-        font-family: 'Segoe UI', sans-serif;
-        background: #0d1117;
-        color: #e6edf3;
         margin: 0;
+        font-family: 'Inter', sans-serif;
+        background: #0b0f17;
+        color: #e6edf3;
+        scroll-behavior: smooth;
+    }
+
+    /* NAV */
+    .nav {
+        position: fixed;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        padding: 15px 40px;
+        background: rgba(13,17,23,0.8);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid #1f2937;
+        z-index: 100;
+    }
+
+    .nav a {
+        color: #e6edf3;
+        text-decoration: none;
+        margin-left: 20px;
+        font-size: 14px;
+    }
+
+    /* HERO */
+    .hero {
+        height: 90vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background: radial-gradient(circle at 30% 30%, #1f6feb, transparent);
+        text-align: center;
         padding: 20px;
     }
 
-    .container {
-        max-width: 1000px;
-        margin: auto;
+    .hero h1 {
+        font-size: 42px;
+        margin-bottom: 10px;
     }
 
-    h1 {
-        text-align: center;
-        margin-bottom: 5px;
-    }
-
-    .subtitle {
-        text-align: center;
+    .hero p {
         color: #8b949e;
-        margin-bottom: 30px;
+        max-width: 600px;
     }
 
-    .card {
-        background: #161b22;
-        border: 1px solid #30363d;
-        border-radius: 10px;
-        padding: 15px;
-        margin-bottom: 15px;
+    .btn {
+        margin-top: 20px;
+        padding: 12px 20px;
+        background: #1f6feb;
+        border-radius: 6px;
+        color: white;
+        text-decoration: none;
         transition: 0.2s;
     }
 
+    .btn:hover {
+        background: #388bfd;
+    }
+
+    /* SECTION */
+    .section {
+        max-width: 1100px;
+        margin: auto;
+        padding: 80px 20px;
+    }
+
+    .section h2 {
+        text-align: center;
+        margin-bottom: 10px;
+    }
+
+    .section p {
+        text-align: center;
+        color: #8b949e;
+        margin-bottom: 40px;
+    }
+
+    /* FEATURES */
+    .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+        gap: 20px;
+    }
+
+    .feature {
+        background: #111827;
+        padding: 20px;
+        border-radius: 10px;
+        border: 1px solid #1f2937;
+    }
+
+    /* CODE GRID */
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px,1fr));
+        gap: 20px;
+    }
+
+    .card {
+        background: #111827;
+        padding: 15px;
+        border-radius: 10px;
+        border: 1px solid #1f2937;
+        transition: 0.25s;
+    }
+
     .card:hover {
-        border-color: #58a6ff;
-        transform: translateY(-2px);
+        transform: translateY(-5px);
+        border-color: #1f6feb;
     }
 
     .title {
-        font-size: 18px;
         font-weight: bold;
-    }
-
-    .links {
-        margin-top: 8px;
     }
 
     .links a {
         color: #58a6ff;
+        font-size: 13px;
+        margin-right: 10px;
         text-decoration: none;
-        margin-right: 15px;
-        font-size: 14px;
-    }
-
-    .links a:hover {
-        text-decoration: underline;
     }
 
     .doc {
         margin-top: 10px;
-        font-size: 14px;
-        color: #c9d1d9;
-        background: #0d1117;
-        padding: 10px;
-        border-radius: 6px;
+        font-size: 13px;
         display: none;
+        background: #0b0f17;
+        padding: 8px;
+        border-radius: 6px;
     }
 
     .toggle {
+        font-size: 12px;
+        color: #8b949e;
         cursor: pointer;
-        font-size: 13px;
-        color: #8b949e;
-        margin-top: 5px;
+        margin-top: 8px;
     }
 
-    .toggle:hover {
-        color: #58a6ff;
-    }
-
-    .loading {
+    footer {
         text-align: center;
-        margin-top: 40px;
-        color: #8b949e;
+        padding: 40px;
+        color: #6e7681;
+        font-size: 12px;
     }
 </style>
 </head>
 
 <body>
 
-<div class="container">
-    <h1>MATLAB Code Repository</h1>
-    <div class="subtitle">
-        Aerospace • Shock Tube • CFD • Numerical Methods
+<div class="nav">
+    <div><b>MATLAB Hub</b></div>
+    <div>
+        <a href="#about">About</a>
+        <a href="#features">Features</a>
+        <a href="#code">Code</a>
     </div>
-
-    <div id="file-list"></div>
-    <div id="loading" class="loading">Loading files...</div>
 </div>
+
+<!-- HERO -->
+<div class="hero">
+    <h1>MATLAB Code for Aerospace Engineering</h1>
+    <p>Shock tube analysis, CFD solvers, and numerical tools — all in one place.</p>
+    <a href="#code" class="btn">Explore Code</a>
+</div>
+
+<!-- ABOUT -->
+<div class="section" id="about">
+    <h2>About</h2>
+    <p>
+        This repository contains MATLAB implementations for compressible flow,
+        shock tube analysis, and numerical simulations aligned with experimental
+        aerodynamics work.
+    </p>
+</div>
+
+<!-- FEATURES -->
+<div class="section" id="features">
+    <h2>Features</h2>
+    <div class="features">
+        <div class="feature">Shock Tube Calculations</div>
+        <div class="feature">Riemann Solvers</div>
+        <div class="feature">CFD Utilities</div>
+        <div class="feature">Experimental Data Tools</div>
+    </div>
+</div>
+
+<!-- CODE -->
+<div class="section" id="code">
+    <h2>Code Library</h2>
+    <div id="grid" class="grid"></div>
+</div>
+
+<footer>
+    © 2026 Anand Vij • Aerospace & Propulsion
+</footer>
 
 <script>
 const username = "anandvij03";
 const repo = "EA_Assignment_MATLAB_Code";
-const path = "";
+const apiUrl = `https://api.github.com/repos/${username}/${repo}/contents/`;
 
-const apiUrl = `https://api.github.com/repos/${username}/${repo}/contents/${path}`;
-
-// OPTIONAL: Manual descriptions (recommended for quality)
-const descriptions = {
-    "shock_mach_solver.m": "Computes post-shock properties using normal shock relations.",
-    "p4p1_calc.m": "Calculates required driver-to-driven pressure ratio for given Mach number.",
-    "riemann_solver.m": "1D shock tube solver using finite-volume methods.",
-};
-
-function createCard(file, docText) {
-    const div = document.createElement("div");
-    div.className = "card";
-
-    const docId = "doc-" + Math.random().toString(36).substr(2, 9);
-
-    div.innerHTML = `
-        <div class="title">${file.name}</div>
-
-        <div class="links">
-            <a href="${file.html_url}" target="_blank">View</a>
-            <a href="${file.download_url}" target="_blank">Download</a>
-        </div>
-
-        <div class="toggle" onclick="toggleDoc('${docId}')">
-            ▶ Quick Documentation
-        </div>
-
-        <div id="${docId}" class="doc">
-            ${docText}
-        </div>
-    `;
-
-    return div;
-}
-
-function toggleDoc(id) {
+function toggleDoc(id){
     const el = document.getElementById(id);
-    el.style.display = (el.style.display === "block") ? "none" : "block";
+    el.style.display = el.style.display === "block" ? "none" : "block";
 }
 
-async function fetchFiles() {
-    try {
-        const res = await fetch(apiUrl);
-        const data = await res.json();
+async function fetchFiles(){
+    const res = await fetch(apiUrl);
+    const data = await res.json();
+    const grid = document.getElementById("grid");
 
-        const container = document.getElementById("file-list");
-        const loading = document.getElementById("loading");
+    const matlabFiles = data.filter(f => f.name.endsWith(".m"));
 
-        container.innerHTML = "";
+    for(const file of matlabFiles){
+        let doc = "No documentation.";
 
-        const matlabFiles = data.filter(f => f.name.endsWith(".m"));
+        try{
+            const raw = await fetch(file.download_url);
+            const text = await raw.text();
+            doc = text.split("\n").slice(0,6).join("<br>");
+        }catch{}
 
-        for (const file of matlabFiles) {
-            let docText = descriptions[file.name] || "No documentation available.";
+        const id = Math.random().toString(36).substr(2,9);
 
-            // OPTIONAL: auto-fetch first few lines of file as doc
-            try {
-                const raw = await fetch(file.download_url);
-                const text = await raw.text();
+        const div = document.createElement("div");
+        div.className = "card";
 
-                const firstLines = text.split("\n").slice(0, 8).join("<br>");
-                docText = descriptions[file.name] || firstLines;
-            } catch {}
+        div.innerHTML = `
+            <div class="title">${file.name}</div>
+            <div class="links">
+                <a href="${file.html_url}" target="_blank">View</a>
+                <a href="${file.download_url}" target="_blank">Download</a>
+            </div>
+            <div class="toggle" onclick="toggleDoc('${id}')">Quick Docs</div>
+            <div id="${id}" class="doc">${doc}</div>
+        `;
 
-            const card = createCard(file, docText);
-            container.appendChild(card);
-        }
-
-        loading.style.display = "none";
-
-    } catch (err) {
-        document.getElementById("loading").innerText = "Error loading files.";
-        console.error(err);
+        grid.appendChild(div);
     }
 }
 
